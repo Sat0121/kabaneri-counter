@@ -113,7 +113,7 @@ ol.flow{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap
 .dialog.entry{width:min(94%,480px);animation:none} .dialog.entry h2{font-size:20px} .dialog.entry .togs{margin:6px 0 10px}
 /* 当日履歴（データ機スタイル）。この部分だけは実機のデータ表示機を模した黒いパネルで、テーマに関係なく同じ見た目 */
 :root{--ev-mumei:#e0384f;--on-ev-mumei:#ffffff;--ev-ikoma:#2fae6e;--on-ev-ikoma:#ffffff;--ev-doran:#c27a3a;--on-ev-doran:#ffffff;
-  --ev-hay:#a9bccf;--on-ev-hay:#111111;--ev-ep:#2f6bff;--on-ev-ep:#ffffff;--ev-st:#f0a33a;--on-ev-st:#111111;
+  --ev-kurusu:#2f6bd8;--on-ev-kurusu:#ffffff;--ev-hay:#a9bccf;--on-ev-hay:#111111;--ev-ep:#2f6bff;--on-ev-ep:#ffffff;--ev-st:#f0a33a;--on-ev-st:#111111;
   --kd-bg:#050505;--kd-line:#262626;--kd-sub:#9a9a9a;--kd-text:#e6e6e6;--kled:#ff9a2e}
 .kled{font-family:'KLED',var(--num);color:var(--kled);text-shadow:0 0 6px rgba(255,140,30,.45);font-variant-numeric:tabular-nums}
 .kdsub{font-size:11px;color:var(--kd-sub)}
@@ -261,6 +261,24 @@ table.pts td:first-child{text-align:left;color:var(--on-surface-variant)}
 .botbar{flex:none;background:var(--surface-container);padding:8px var(--gut-r) calc(8px + env(safe-area-inset-bottom,0px)) var(--gut-l);display:flex;align-items:center;gap:4px;z-index:6}
 .botbar .grow{flex:1;display:flex;justify-content:center;min-width:0}
 .bellbox{display:flex;align-items:center;gap:8px}
+.botbar .grow{gap:6px} .botbar .grow .btn{padding:0 14px}
+#kcsheet .sheet{max-height:94%} #kcsheet .kc-list{max-height:max(124px,min(340px,calc(100dvh - 560px)))}
+/* カバネリチャレンジ（二択履歴） */
+.kc-g{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));align-items:center;gap:4px}
+.kc-head{font-size:12px;font-weight:700;text-align:center;padding:0 12px 4px;border-bottom:1px solid var(--kd-line)}
+.kc-list{max-height:min(42vh,300px);overflow-y:auto;padding:0 12px;overscroll-behavior:contain}
+.kc-list .kc-g{border-bottom:1px solid #161616} .kc-list .kc-g.last{background:#1b1b1b}
+.kc-cell{height:30px;display:flex;align-items:center;justify-content:center}
+.kc-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box}
+.kc-dash{width:12px;height:2px;background:#3a3a3a}
+.kc-sum{text-align:center;font-size:11px;color:var(--kd-sub);padding:6px 12px 10px;border-top:1px solid #444}
+.kc-in{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.kc-rec{display:flex;align-items:baseline;gap:8px;font-size:12px;color:#ccc;flex-wrap:wrap}
+.kc-rec .t{color:#f5c542;font-weight:700}
+.kc-btn{min-height:54px;border-radius:var(--r-m);font-size:16px;font-weight:900;color:#fff}
+.kc-btn.rec{outline:3px solid #f5c542;outline-offset:2px}
+.kc-btn:active{transform:scale(.96)}
+.kc-ask{background:#1c1c1c;border-radius:var(--r-m);padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#ccc}
 .bellcnt{display:flex;align-items:center;gap:4px;height:40px;padding:0 10px;border-radius:var(--r-s);color:var(--on-surface-variant)}
 .bellcnt b{font-size:18px;font-weight:500;color:var(--on-surface);min-width:22px;text-align:right}
 .fab{width:48px;height:48px;border-radius:var(--r-l);background:var(--primary-container);color:var(--on-primary-container);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -381,7 +399,7 @@ pre.report{margin:0 auto;max-width:560px;background:var(--surface-container);bor
   <footer class="botbar" id="botbar">
     <button class="iconbtn" id="undo" data-act="undo" aria-label="取り消す"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg></button>
     <button class="iconbtn" id="redo" data-act="redo" aria-label="やり直す"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg></button>
-    <div class="grow"><button class="btn tonal" data-act="sheet" aria-label="遊技データ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg><span>遊技データ</span></button></div>
+    <div class="grow"><button class="btn tonal" data-act="sheet" aria-label="遊技データ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg><span>遊技データ</span></button><button class="btn tonal kcopen" data-act="kc-open" aria-label="二択履歴"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4v4H3zm7 0h11v4H10zM3 15h4v4H3zm7 0h11v4H10z"/></svg><span>二択履歴</span></button></div>
     <div class="bellbox">
       <button class="bellcnt" data-act="sheet" aria-label="下段ベル回数。遊技データを開く"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><b class="num" id="bellcnt">0</b></button>
       <button class="fab" data-act="bell" data-d="1" aria-label="下段ベル+1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
@@ -393,6 +411,13 @@ pre.report{margin:0 auto;max-width:560px;background:var(--surface-container);bor
     <div class="grab"></div>
     <div class="sh-head"><h2>遊技データ</h2><button class="iconbtn" data-act="sheet-close" aria-label="閉じる"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div class="sh-body" id="sheet-body"></div>
+  </div>
+</div>
+<div class="scrim" id="kcsheet" hidden>
+  <div class="sheet" role="dialog" aria-label="二択履歴">
+    <div class="grab"></div>
+    <div class="sh-head"><h2>二択履歴</h2><button class="iconbtn" data-act="kc-close" aria-label="閉じる"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="sh-body" id="kc-body" style="padding:4px 16px 16px"></div>
   </div>
 </div>
 <div id="overlays"></div>
@@ -659,14 +684,14 @@ function singleFactor(I, f) { const ex = {}; for (const [k] of FACTORS) if (k !=
 
 /* ============ state ============ */
 const LS = 'kabaneri-counter-v1';
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const DEFAULT_ENDPOINT = ''; // 共有用スプレッドシートの受信URL（Apps Script の /exec）
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const clone = o => JSON.parse(JSON.stringify(o));
 const CZ0 = () => ({ pts: { mumei: 0, ikoma: 0 }, high: { mumei: false, ikoma: false }, flash: { normal: 0, flash: 0 }, czc: { mumei: 0, ikoma: 0, douran: 0 }, bell: 0, bonus: { rb: 0, bb: 0 }, entry: { mumei: [], ikoma: [] }, minPt: { mumei: 0, ikoma: 0 } });
 const SET0 = () => ({ c: Object.fromEntries(ALLKEYS.map(k => [k, 0])), chara: [0, 1, 2].map(() => ({ chara_female: 0, chara_male: 0, chara_biba: 0 })) });
 const newRun = max => ({ id: rid(), max, cols: {}, cycle: 1, start: Date.now(), g: 0, sub: { unato: false, sakura: false } });
-const LOG0 = () => ({ v: 2, runs: [], cur: newRun(6), phase: 'play' });
+const LOG0 = () => ({ v: 2, runs: [], cur: newRun(6), phase: 'play', ch: [] });
 const DATA0 = () => ({ totalStart: 0, totalCur: 0, normalStart: 0, normalCur: 0, investment: 0, memo: '', exchangeRate: 50, exchangePerK: 50, finalMedals: 0, bonusGames: [], bonusStart: 0 });
 const saved = (() => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } })();
 const S = {
@@ -941,6 +966,44 @@ function renderLog() {
     ${rr('<i class="ksw mumei"></i>無名CZ', s.cz.mumei, '約36%')}${rr('<i class="ksw ikoma"></i>生駒CZ', s.cz.ikoma, '約46%')}${rr('<i class="ksw doran"></i>銅藍CZ', s.cz.doran, '約78%')}</div>`;
   $('#col-log').innerHTML = h;
 }
+/* ============ カバネリチャレンジ（二択履歴） ============ */
+// p=押したキャラ(0無名/1来栖/2生駒)。来栖・生駒を押したときだけ a=正解(1/2) が入る
+const KC = ['無名', '来栖', '生駒'], KCV = ['mumei', 'kurusu', 'ikoma'];
+function kcStats(ch) { let m = 0; const k = [0, 0, 0]; for (const r of ch) { if (r.p === 0) m++; else if (r.a) k[r.a]++; } return { m, k, kn: k[1] + k[2] }; }
+// AI Recommend（適当）。正解が多いほうが少し出やすい。記録が変わるまで結果は固定
+function kcRec(ch) {
+  const ans = ch.filter(r => r.p !== 0 && r.a).map(r => r.a), k1 = ans.filter(a => a === 1).length, k2 = ans.length - k1, last = ans[ans.length - 1];
+  let x = 0; const seed = S.sid + ':' + ch.length + ':' + ans.join(''); for (let i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0;
+  const rnd = () => { x = (x * 1103515245 + 12345) >>> 0; return x / 4294967296; };
+  const pick = rnd() < (k1 + 1) / (ans.length + 2) ? 1 : 2, w = KC[pick];
+  const why = [ans.length ? `正解は来栖${k1}回・生駒${k2}回。流れに乗るなら${w}` : `まだデータがないので直感で${w}`,
+    last ? `前回の正解は${KC[last]}。${pick === last ? '続く' : '切り替わる'}と見て${w}` : `${w}の気配がします`,
+    `${w}の気配がします（根拠は薄めです）`];
+  return { pick, why: why[Math.floor(rnd() * why.length)] };
+}
+function renderKc() {
+  const on = S.ui.view === 'home' && S.ui.kc; $('#kcsheet').hidden = !on; if (!on) return;
+  const L = lg(), old = $('#kc-list'), y = old ? old.scrollTop : 0; $('#kc-body').innerHTML = kcPanel(L);
+  const kl = $('#kc-list'); if (!kl) return;
+  if (S.ui.kcLen !== L.ch.length || S.ui.kcOpen) { kl.scrollTop = kl.scrollHeight; S.ui.kcLen = L.ch.length; S.ui.kcOpen = false; } else kl.scrollTop = y;
+}
+function kcPanel(L) {
+  const ch = L.ch || [], s = kcStats(ch), rec = kcRec(ch), col = i => `var(--ev-${KCV[i]})`;
+  const dash = '<div class="kc-cell"><span class="kc-dash"></span></div>', dot = (i, fill) => `<div class="kc-cell"><span class="kc-dot" style="${fill ? 'background:' + col(i) : 'border:2px solid ' + col(i)}"></span></div>`;
+  const cell = (r, i) => r.p === 0 ? (i === 0 ? dot(0, true) : dash) : i === r.a ? dot(i, true) : i === r.p ? dot(i, false) : dash;
+  const rows = ch.length ? ch.map((r, j) => `<div class="kc-g ${j === ch.length - 1 ? 'last' : ''}"><span class="kled" style="font-size:12px">${j + 1}</span>${[0, 1, 2].map(i => cell(r, i)).join('')}</div>`).join('') : '<p class="kdsub" style="margin:10px 0">まだ記録がありません</p>';
+  const n = (v, i, sub) => `<span><span class="kled" style="font-size:17px">${v}</span><br>${sub}</span>`;
+  const p = S.ui.kcp;
+  return `<div class="kpanel flush" id="sec-kc"><div class="kdtitle"><span>カバネリチャレンジ</span><span style="display:flex;align-items:center;gap:8px"><span class="kdsub">下が新しい</span><button class="kchip" data-act="kc-undo" ${ch.length ? '' : 'disabled'}>1つ取り消す</button></span></div>
+    <div class="kc-g kc-head"><span></span>${KC.map((l, i) => `<span style="color:${col(i)}">${l}</span>`).join('')}</div>
+    <div class="kc-list" id="kc-list">${rows}</div>
+    <div class="kc-g kc-sum"><span>計</span>${n(s.m, 0, '押した')}${n(s.k[1], 1, s.kn ? '正解 ' + Math.round(s.k[1] / s.kn * 100) + '%' : '正解 -')}${n(s.k[2], 2, s.kn ? '正解 ' + Math.round(s.k[2] / s.kn * 100) + '%' : '正解 -')}</div>
+    <div class="kc-in">
+      ${p ? `<div class="kc-ask"><span>${KC[p]}を押しました　正解は？</span><div class="kgrid2">${[1, 2].map(i => `<button class="kc-btn" style="background:${col(i)}" data-act="kc-ans" data-v="${i}">${KC[i]}</button>`).join('')}</div><button class="kbtn ghost" style="min-height:36px;color:#ccc;border-color:#444" data-act="kc-pick" data-v="">キャンセル</button></div>` : ''}
+      <div class="kc-rec"><span class="t">AI Recommend</span><b style="color:${col(rec.pick)};font-size:14px">${KC[rec.pick]}</b><span>${esc(rec.why)}</span></div>
+      <div class="kgrid3">${[0, 1, 2].map(i => `<button class="kc-btn ${i === rec.pick && !p ? 'rec' : ''}" style="background:${col(i)}" data-act="kc-pick" data-v="${i}">${KC[i]}</button>`).join('')}</div>
+    </div></div>`;
+}
 // 当たり（駿城・EP）を記録したら、遊技データのボーナス回数も同じ操作で増やす
 function kAddHit(r, label) {
   if (r !== 'hf' && r !== 'hs' && r !== 'ep') return;
@@ -962,7 +1025,7 @@ function kEndRun(st) {
 }
 // 前の版（初当たり1件ずつの記録）から移し替える
 function migrateLog(o) {
-  if (!o || o.v === 2) return o && o.cur ? o : LOG0();
+  if (!o || o.v === 2) { const r = o && o.cur ? o : LOG0(); if (!r.ch) r.ch = []; return r; }
   const L = LOG0(), mx = o.reason && o.reason !== 'none' || (o.sub && (o.sub.unato || o.sub.sakura)) ? 4 : 6;
   (o.entries || []).forEach(e => {
     const r = newRun(6); r.start = e.at || Date.now();
@@ -979,6 +1042,7 @@ function logText(L) {
   const s = kStats(L), lines = [], ev = r => kEvents(r).map(e => `${e.c}周期:${e.t.k === 'cz' ? KCZ[e.t.n] + 'CZ→' : ''}${KRES[e.t.r]}`).join(' ');
   L.runs.forEach((r, i) => lines.push(`ST間${i + 1}（最大${effMax(r)}・非当選${kMiss(r)}）${ev(r)} → ${KST[r.end.st]}${kCap(r) && kCap(r) !== KST[r.end.st] ? ' ' + kCap(r) : ''}`));
   if (kEvents(L.cur).length || L.cur.cycle > 1) lines.push(`ST間${L.runs.length + 1}（現在 ${L.cur.cycle}周期目）${ev(L.cur)}`);
+  const cs = kcStats(L.ch || []); if ((L.ch || []).length) lines.push(`カバネリチャレンジ ${L.ch.length}回（無名${cs.m}・正解 来栖${cs.k[1]}／生駒${cs.k[2]}）`);
   return { s, lines, head: `ST ${s.ended}回 ・ 駿城 ${s.hf + s.hs}回（成功${s.hs}） ・ EP ${s.ep}回${s.maxRen ? ` ・ 最大${s.maxRen}連` : ''}` };
 }
 
@@ -988,6 +1052,9 @@ function buildSheet() {
   const tf = (id, ph = '0', cls = '') => `<input class="tf ${cls}" id="${id}" type="text" inputmode="numeric" placeholder="${ph}" autocomplete="off">`;
   const step = (act) => `<button class="rbtn" data-act="${act}" data-d="-1" aria-label="1減らす">${ic('remove')}</button>`, plus = act => `<button class="rbtn plus" data-act="${act}" data-d="1" aria-label="1増やす">${ic('add')}</button>`;
   $('#sheet-body').innerHTML = `
+    <div class="fld est"><h3>設定推測<button class="chip" style="margin-left:auto;height:28px" data-act="factors" id="b-factors"></button></h3><div id="o-factors"></div><div id="o-est"></div>
+    <p class="muted small" style="margin:10px 0 0">※ ベイズ推定による推測値。設定2〜5の演出確率は設定1・6の集計値などからの補間値を使用</p></div>
+  <hr>
   <div class="fld"><h3>下段ベル <span id="o-solo-bell"></span></h3><div class="line">${step('bell')}${tf('f-bell', '0', 'narrow')}${plus('bell')}<span class="unit">回</span><span style="margin-left:auto" class="unit">出現確率 <b class="big num" id="o-bell" style="color:var(--primary)"></b></span></div></div>
   <div class="fld"><h3><label for="f-ts">総ゲーム数</label><span class="eq num" id="o-total"></span></h3><div class="line"><span class="unit">開始</span>${tf('f-ts')}<span class="unit">G →</span><label class="unit" for="f-tc">現在</label>${tf('f-tc')}<span class="unit">G</span></div></div>
   <div class="fld"><h3><label for="f-ns">通常ゲーム数</label><button class="chip" data-act="calc" id="b-calc" style="height:26px">計算ツール</button><span class="eq num" id="o-normal"></span></h3>
@@ -1008,9 +1075,7 @@ function buildSheet() {
   <div class="fld"><h3>CZ突入 <span id="o-solo-cz"></span></h3><div id="o-cz"></div></div>
   <hr>
   <div class="fld"><h3><label for="f-memo">メモ</label></h3><textarea class="tf" id="f-memo" rows="2" placeholder="台番号、機種メモなど"></textarea></div>
-  <hr>
-  <div class="fld est"><h3>設定推測<button class="chip" style="margin-left:auto;height:28px" data-act="factors" id="b-factors"></button></h3><div id="o-factors"></div><div id="o-est"></div>
-    <p class="muted small" style="margin:10px 0 0">※ ベイズ推定による推測値。設定2〜5の演出確率は設定1・6の集計値などからの補間値を使用</p></div>`;
+`;
 }
 function updateSheet(solo) {
   if (!sheetShown()) return;
@@ -1276,6 +1341,7 @@ function renderAll() {
   const home = S.ui.view === 'home';
   $('#home').hidden = !home; $('#histview').hidden = home; $('#botbar').hidden = !home;
   if (home) { const solo = renderMain(); $('#sheet').hidden = !sheetShown(); document.body.classList.toggle('docked', wideMq.matches); updateSheet(solo); } else { $('#sheet').hidden = true; document.body.classList.remove('docked'); renderHistory(); }
+  renderKc();
   renderOverlays();
 }
 function route() { S.ui.view = location.hash === '#history' ? 'history' : 'home'; render(); }
@@ -1296,6 +1362,11 @@ const A = {
   'k-max': d => { const L = clone(lg()); L.cur.max = +d.v; L.cur.cycle = Math.min(L.cur.cycle, effMax(L.cur)); push('log', L, `天井: 最大${effMax(L.cur)}周期`); },
   'k-sub': d => { const L = clone(lg()); L.cur.sub[d.v] = !L.cur.sub[d.v]; L.cur.cycle = Math.min(L.cur.cycle, effMax(L.cur)); push('log', L, `サブ液晶 ${d.v === 'unato' ? '海門城' : '桜'} ${L.cur.sub[d.v] ? 'ON' : 'OFF'}`); },
   'k-cyc': d => kEvent({ k: 'cyc', r: d.v }),
+  'kc-undo': () => { const L = clone(lg()); if (!(L.ch || []).length) return; const r = L.ch.pop(); S.ui.kcp = null; push('log', L, `二択履歴 取り消し（${KC[r.p]}）`); snack('二択履歴を1つ取り消しました'); },
+  'kc-open': () => { S.ui.kc = true; S.ui.sheet = false; S.ui.kcOpen = true; render(); },
+  'kc-close': () => { S.ui.kc = false; S.ui.kcp = null; render(); },
+  'kc-pick': d => { if (d.v === '') { S.ui.kcp = null; return render(); } const i = +d.v; if (i === 0) { S.ui.kcp = null; const L = clone(lg()); L.ch = [...(L.ch || []), { p: 0, t: Date.now() }]; push('log', L, 'カバネリチャレンジ 無名'); } else { S.ui.kcp = i; render(); } },
+  'kc-ans': d => { const p = S.ui.kcp; if (!p) return; S.ui.kcp = null; const a = +d.v, L = clone(lg()); L.ch = [...(L.ch || []), { p, a, t: Date.now() }]; push('log', L, `カバネリチャレンジ ${KC[p]}→正解${KC[a]}`); },
   'k-cz': d => { S.ui.kcz = S.ui.kcz === d.v ? null : d.v; render(); },
   'k-czr': d => { if (!S.ui.kcz) return; const n = S.ui.kcz; S.ui.kcz = null; kEvent({ k: 'cz', n, r: d.v }); },
   'k-st': d => kEndRun(d.v),
@@ -1307,7 +1378,7 @@ const A = {
   rb: d => mutCz(z => { if (z.bonus.rb + +d.d < 0) return false; z.bonus.rb += +d.d; }, z => `初当たり ${+d.d > 0 ? '+1' : '-1'} (${z.bonus.rb})`),
   bb: d => mutCz(z => { if (z.bonus.bb + +d.d < 0) return false; z.bonus.bb += +d.d; }, z => `ST突入 ${+d.d > 0 ? '+1' : '-1'} (${z.bonus.bb})`),
   inv: d => { S.data.investment = Math.max(0, S.data.investment + +d.d); commit(); },
-  sheet: () => { if (wideMq.matches) return; S.ui.sheet = !S.ui.sheet; render(); }, 'sheet-close': () => { S.ui.sheet = false; render(); },
+  sheet: () => { if (wideMq.matches) return; S.ui.kc = false; S.ui.sheet = !S.ui.sheet; render(); if (S.ui.sheet) $('#sheet-body').scrollTop = 0; }, 'sheet-close': () => { S.ui.sheet = false; render(); },
   calc: () => { S.ui.calc = !S.ui.calc; render(); }, pthist: () => { S.ui.ptHist = !S.ui.ptHist; render(); },
   'bg-add': () => { const el = $('#f-bg'), n = parseInt(el.value, 10); if (isNaN(n) || n < 0) return; if (S.ui.editIdx != null) { S.data.bonusGames[S.ui.editIdx] = n; S.ui.editIdx = null; } else S.data.bonusGames.push(n); el.value = ''; commit(); },
   'bg-pop': () => { S.data.bonusGames.pop(); S.ui.editIdx = null; commit(); },
@@ -1370,9 +1441,10 @@ document.addEventListener('input', e => {
 document.addEventListener('input', e => { if (e.target.id === 'seed-custom') { S.theme.seed = e.target.value; applyTheme(); persist(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('input.tf')) { e.preventDefault(); if (e.target.id === 'f-bg') A['bg-add'](); else e.target.blur(); }
-  if (e.key === 'Escape') { const u = S.ui; if (u.menu) u.menu = false; else if (u.dialog) u.dialog = null; else if (u.result) u.result = null; else if (u.sheet) u.sheet = false; else return; render(); }
+  if (e.key === 'Escape') { const u = S.ui; if (u.menu) u.menu = false; else if (u.dialog) u.dialog = null; else if (u.result) u.result = null; else if (u.kc) { u.kc = false; u.kcp = null; } else if (u.sheet) u.sheet = false; else return; render(); }
 });
 document.addEventListener('animationend', e => e.target.classList?.remove('bump'));
+$('#kcsheet').addEventListener('click', e => { if (e.target.id === 'kcsheet') { S.ui.kc = false; S.ui.kcp = null; render(); } });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !wideMq.matches) { S.ui.sheet = false; render(); } });
 wideMq.addEventListener?.('change', render);
 // swipe between tabs (phone layout)
